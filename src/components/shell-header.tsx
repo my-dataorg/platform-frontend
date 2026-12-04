@@ -28,6 +28,7 @@ export function ShellHeader({ user, invites, activeApp, showSearch = true }: Pro
     name: string;
     subtitle?: string;
     role?: string;
+    classLabel?: string;
     showManageInstitutes?: boolean;
     showManageBusinesses?: boolean;
   }>({
@@ -35,13 +36,14 @@ export function ShellHeader({ user, invites, activeApp, showSearch = true }: Pro
   });
 
   useEffect(() => {
-    setContext({
-      name: "",
-      subtitle: "",
-      role: "",
-      showManageInstitutes: false,
-      showManageBusinesses: false,
-    });
+        setContext({
+          name: "",
+          subtitle: "",
+          role: "",
+          classLabel: "",
+          showManageInstitutes: false,
+          showManageBusinesses: false,
+        });
   }, [activeApp?.slug]);
 
   useEffect(() => {
@@ -51,6 +53,7 @@ export function ShellHeader({ user, invites, activeApp, showSearch = true }: Pro
           name: typeof event.data.name === "string" ? event.data.name : "",
           subtitle: typeof event.data.subtitle === "string" ? event.data.subtitle : "",
           role: typeof event.data.role === "string" ? event.data.role : "",
+          classLabel: typeof event.data.classLabel === "string" ? event.data.classLabel : "",
           showManageInstitutes: Boolean(event.data.showManageInstitutes),
           showManageBusinesses: Boolean(event.data.showManageBusinesses),
         });
@@ -78,11 +81,10 @@ export function ShellHeader({ user, invites, activeApp, showSearch = true }: Pro
             <Link
               href={dashboardAppUrl(activeApp.slug, productHomePath(activeApp.slug))}
               className="inline-flex min-w-0 items-center gap-1 border-l border-white/15 pl-1.5 text-shell-foreground/90 sm:gap-2 sm:pl-3"
-              title={activeApp.name}
+              aria-label={activeApp.name}
             >
               <AppIcon className="h-3.5 w-3.5 shrink-0 sm:hidden" aria-hidden />
               <span className="hidden truncate text-sm font-medium sm:inline">{activeApp.name}</span>
-              <span className="sr-only sm:hidden">{activeApp.name}</span>
             </Link>
           )}
         </div>
@@ -117,6 +119,11 @@ export function ShellHeader({ user, invites, activeApp, showSearch = true }: Pro
         )}
 
         <div className="ml-auto flex max-w-[50%] shrink-0 items-center gap-0.5 sm:max-w-none sm:gap-2">
+          {context.classLabel ? (
+            <p className="mr-1 truncate rounded-md bg-white/15 px-2.5 py-0.5 font-serif text-sm font-semibold tracking-tight text-shell-foreground sm:text-xl md:text-2xl">
+              {context.classLabel}
+            </p>
+          ) : null}
           <NotificationsPopover invites={invites} shell />
           <UserMenu name={user.name} email={user.email} shell />
         </div>

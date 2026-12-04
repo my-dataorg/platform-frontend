@@ -140,7 +140,7 @@ export function ProductEmbedPane({
       ) : null}
       {handoffCode && !handoffFailed ? (
         <iframe
-          title={product.name}
+          aria-label={product.name}
           src={src}
           onLoad={() => {
             setIframeLoaded(true);
